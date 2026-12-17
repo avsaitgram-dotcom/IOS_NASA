@@ -133,6 +133,37 @@ private fun IntroScreen(onRun: () -> Unit) {
 }
 
 @Composable
+private fun AppleBootMark(modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val sx = size.width / 100f
+        val sy = size.height / 100f
+        drawContext.transform.scale(sx, sy, pivot = androidx.compose.ui.geometry.Offset.Zero)
+
+        val body = Path().apply {
+            moveTo(50f, 29f)
+            cubicTo(42f, 22f, 29f, 21f, 20f, 29f)
+            cubicTo(9f, 39f, 13f, 57f, 19f, 71f)
+            cubicTo(25f, 85f, 31f, 96f, 41f, 95f)
+            cubicTo(46f, 95f, 49f, 91f, 56f, 91f)
+            cubicTo(63f, 91f, 67f, 96f, 73f, 94f)
+            cubicTo(83f, 91f, 90f, 74f, 94f, 61f)
+            cubicTo(80f, 56f, 77f, 39f, 89f, 29f)
+            cubicTo(80f, 19f, 65f, 20f, 57f, 27f)
+            cubicTo(54f, 29f, 52f, 30f, 50f, 29f)
+            close()
+        }
+        val leaf = Path().apply {
+            moveTo(54f, 23f)
+            cubicTo(54f, 12f, 63f, 4f, 76f, 3f)
+            cubicTo(77f, 14f, 68f, 22f, 54f, 23f)
+            close()
+        }
+        drawPath(body, Color.White)
+        drawPath(leaf, Color.White)
+    }
+}
+
+@Composable
 private fun BootScreen(onDone: () -> Unit) {
     var visible by remember { mutableStateOf(false) }
     var progress by remember { mutableFloatStateOf(0f) }
@@ -145,7 +176,7 @@ private fun BootScreen(onDone: () -> Unit) {
     Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             AnimatedVisibility(visible, enter = fadeIn(tween(1300)) + scaleIn(initialScale = .75f)) {
-                Text("●", color = Color.White, fontSize = 70.sp)
+                AppleBootMark(Modifier.size(92.dp))
             }
             Spacer(Modifier.height(34.dp))
             Text("NASaa IOS", color = Color.White, fontSize = 18.sp, letterSpacing = 3.sp)
